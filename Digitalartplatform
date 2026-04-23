@@ -1,0 +1,82 @@
+import { useState } from "react";
+
+export default function ArtTimelineApp() { const [entries, setEntries] = useState([ { id: 1, title: "First Sketch", date: "2026-01-05", description: "Early concept sketch exploring character design.", tags: ["sketch", "concept"], image: "https://placehold.co/600x400" }, { id: 2, title: "Color Experiment", date: "2026-02-10", description: "Testing neon cyberpunk palette.", tags: ["color", "cyberpunk"], image: "https://placehold.co/600x400" } ]);
+
+const [form, setForm] = useState({ title: "", date: "", description: "", image: "" });
+
+function addEntry() { if (!form.title || !form.date) return;
+
+const newEntry = {
+  id: Date.now(),
+  ...form,
+  tags: [],
+  image: form.image || "https://placehold.co/600x400"
+};
+
+setEntries([newEntry, ...entries]);
+
+setForm({ title: "", date: "", description: "", image: "" });
+
+}
+
+return ( <div className="min-h-screen bg-gray-950 text-white p-6"> <h1 className="text-3xl font-bold mb-6">Digital Art Timeline</h1>
+
+{/* Form */}
+  <div className="bg-gray-900 p-4 rounded-2xl mb-8 space-y-3">
+    <input
+      className="w-full p-2 rounded bg-gray-800"
+      placeholder="Title"
+      value={form.title}
+      onChange={(e) => setForm({ ...form, title: e.target.value })}
+    />
+    <input
+      type="date"
+      className="w-full p-2 rounded bg-gray-800"
+      value={form.date}
+      onChange={(e) => setForm({ ...form, date: e.target.value })}
+    />
+    <input
+      className="w-full p-2 rounded bg-gray-800"
+      placeholder="Image URL"
+      value={form.image}
+      onChange={(e) => setForm({ ...form, image: e.target.value })}
+    />
+    <textarea
+      className="w-full p-2 rounded bg-gray-800"
+      placeholder="Description"
+      value={form.description}
+      onChange={(e) => setForm({ ...form, description: e.target.value })}
+    />
+    <button
+      onClick={addEntry}
+      className="bg-blue-600 px-4 py-2 rounded-xl hover:bg-blue-500"
+    >
+      Add Entry
+    </button>
+  </div>
+
+  {/* Timeline */}
+  <div className="space-y-6">
+    {entries
+      .sort((a, b) => new Date(b.date) - new Date(a.date))
+      .map((entry) => (
+        <div
+          key={entry.id}
+          className="bg-gray-900 rounded-2xl p-4 flex gap-4"
+        >
+          <img
+            src={entry.image}
+            alt={entry.title}
+            className="w-40 h-28 object-cover rounded-xl"
+          />
+          <div>
+            <h2 className="text-xl font-semibold">{entry.title}</h2>
+            <p className="text-sm text-gray-400">{entry.date}</p>
+            <p className="mt-2 text-gray-300">{entry.description}</p>
+          </div>
+        </div>
+      ))}
+  </div>
+</div>
+
+); }
